@@ -16,9 +16,9 @@ jobs:
       contents: read
       deployments: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -31,14 +31,14 @@ jobs:
         working-directory: frontend
 
       # Applique les nouvelles migrations D1 avant de publier le code qui en dépend.
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           wranglerVersion: "4.153.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: d1 migrations apply ttb --remote
 
-      - uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v4
         with:
           wranglerVersion: "4.153.0"
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
