@@ -38,6 +38,10 @@ export default defineConfig({
                 {
                     src: 'engage.html',
                     dest: ''
+                },
+                {
+                    src: 'devis.html',
+                    dest: ''
                 }
             ]
         })

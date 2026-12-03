@@ -1,173 +1,290 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Suivez Les e-novateurs</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            background: #f3f4f6;
-            font-family: system-ui, sans-serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-        .linktree-container {
-            background: #fff;
-            margin: 48px auto;
-            padding: 35px 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-            max-width: 450px;
-            width: calc(100% - 40px);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
-        .linktree-title {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: #1d4ed8;
-            text-align: center;
-            position: relative;
-            padding-bottom: 12px;
-        }
-        .linktree-title:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            width: 60px;
-            height: 3px;
-            background: #1d4ed8;
-            transform: translateX(-50%);
-            border-radius: 3px;
-        }
-        .linktree-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-            padding: 14px 20px;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            text-decoration: none;
-            color: #222;
-            background: #f1f5f9;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-            outline: none;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .linktree-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            background: #fff;
-            border-color: currentColor;
-        }
-        .icon {
-            width: 28px;
-            height: 28px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .linkedin { color: #0077b5; }
-        .youtube { color: #FF3D00; }
-        .instagram { color: #C13584; }
-        .mastodon { color: #6364ff; }
-        .whatsapp { color: #25D366; }
-        .telegram { color: #0088cc; }
-        .threads { color: #000000; }
-        .bsky { color: #1185FE; }
-        .rss { color: #f26522; }
-        .engage { color: #1d4ed8; }
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Suivez Les e-novateurs</title>
+<meta name="description" content="Le média indépendant du numérique responsable : newsletter, ateliers pour vos équipes, abonnement et réseaux sociaux.">
+<style>
+/* Charte Les e-novateurs (design system v1). Une colonne mobile d'abord :
+   hero jaune à arc haut-gauche, liens pros en liste, réseaux en tuiles, zigzag rouge comme séparateur. */
+@font-face{font-family:Luciole;src:url(social-assets/1ae1bbefc9ae.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Luciole;src:url(social-assets/73075decccef.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --rouge-100:#fbeeec;--rouge-500:#d2402d;--rouge-600:#bf301e;
+  --marron-800:#7e5956;--marron-850:#664c4a;--marron-900:#433231;
+  --jaune-100:#fff2de;--jaune-200:#ffe5bd;
+  --bleu-100:#e8f4f2;--bleu-800:#0c6f5e;
+  --blanc:#fff;
+  --display:"Luciole",system-ui,sans-serif;
+  --body:"Segoe UI","Luciole",system-ui,sans-serif;
+  --zz:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='8'%3E%3Cpath d='M0 7 5 1 10 7 15 1 20 7' fill='none' stroke='%23d2402d' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blanc);color:var(--marron-900);font:16px/1.6 var(--body)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rouge-500);outline-offset:3px}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);color:var(--marron-900);text-wrap:balance;margin:0}
 
-        /* Responsive styles */
-        @media (max-width: 600px) {
-            .linktree-container {
-                margin: 20px auto;
-                padding: 25px 15px;
-                border-radius: 12px;
-                gap: 12px;
-                width: calc(100% - 30px);
-            }
-            .linktree-title {
-                font-size: 1.5rem;
-                margin-bottom: 12px;
-                padding-bottom: 8px;
-            }
-            .linktree-title:after {
-                width: 40px;
-                height: 2px;
-            }
-            .linktree-link {
-                font-size: 1rem;
-                padding: 12px 14px;
-                gap: 10px;
-            }
-            .icon {
-                width: 22px;
-                height: 22px;
-            }
-        }
+/* En-tête */
+.top{padding-block:20px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top img{height:56px;width:auto}
+.top a.site{font-family:var(--display);font-weight:700;font-size:14px;color:var(--rouge-500);text-decoration:none;white-space:nowrap}
+.top a.site:hover{color:var(--marron-900)}
 
-        @media (max-width: 350px) {
-            .linktree-container {
-                width: calc(100% - 20px);
-                padding: 20px 10px;
-            }
-            .linktree-link {
-                padding: 10px 12px;
-                font-size: 0.95rem;
-            }
-            .icon {
-                width: 20px;
-                height: 20px;
-            }
-        }
-    </style>
-</head>
-<body>
-<div class="linktree-container">
-    <div class="linktree-title">Suivez Les e-novateurs</div>
-    <a class="linktree-link linkedin" href="https://les-enovateurs.com/newsletters" target="_blank">
-      <span class="icon">
-        <!-- LinkedIn SVG -->
-<svg fill="#000000"  viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg" id="memory-email"><path d="M1 5H2V4H20V5H21V18H20V19H2V18H1V5M3 17H19V9H18V10H16V11H14V12H12V13H10V12H8V11H6V10H4V9H3V17M19 6H3V7H5V8H7V9H9V10H13V9H15V8H17V7H19V6Z" /></svg>      </span>
-        Inscris-toi à notre newsletter
-    </a>
-    <a class="linktree-link linkedin" href="https://www.linkedin.com/company/les-enovateurs" target="_blank">
-      <span class="icon">
-        <!-- LinkedIn SVG -->
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.57 1.98 3.57 4.56v5.62z"/></svg>
-      </span>
-        LinkedIn
-    </a>
-    <a class="linktree-link youtube" href="https://www.youtube.com/@les.e-novateurs" target="_blank">
-      <span class="icon">
-        <!-- YouTube SVG -->
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FF3D00" d="M43.2,33.9c-0.4,2.1-2.1,3.7-4.2,4c-3.3,0.5-8.8,1.1-15,1.1c-6.1,0-11.6-0.6-15-1.1c-2.1-0.3-3.8-1.9-4.2-4C4.4,31.6,4,28.2,4,24c0-4.2,0.4-7.6,0.8-9.9c0.4-2.1,2.1-3.7,4.2-4C12.3,9.6,17.8,9,24,9c6.2,0,11.6,0.6,15,1.1c2.1,0.3,3.8,1.9,4.2,4c0.4,2.3,0.9,5.7,0.9,9.9C44,28.2,43.6,31.6,43.2,33.9z"/><path fill="#FFF" d="M20 31L20 17 32 24z"/></svg>
-      </span>
-        YouTube
-    </a>
-    <a class="linktree-link instagram" href="https://www.instagram.com/enovateurs.media/" target="_blank">
-      <span class="icon">
-        <!-- Instagram SVG -->
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.24 2.43.41.59.22 1.01.48 1.45.92.44.44.7.86.92 1.45.17.46.354 1.26.41 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.41 2.43-.22.59-.48 1.01-.92 1.45-.44.44-.86.7-1.45.92-.46.17-1.26.354-2.43.41-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.43-.41-.59-.22-1.01-.48-1.45-.92-.44-.44-.7-.86-.92-1.45-.17-.46-.354-1.26-.41-2.43C2.212 15.634 2.2 15.25 2.2 12s.012-3.584.07-4.85c.056-1.17.24-1.97.41-2.43.22-.59.48-1.01.92-1.45.44-.44.86-.7 1.45-.92.46-.17 1.26-.354 2.43-.41C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.736 0 8.332.012 7.052.07 5.77.128 4.87.31 4.13.54c-.74.23-1.36.54-1.98 1.16-.62.62-.93 1.24-1.16 1.98-.23.74-.412 1.64-.47 2.92C.012 8.332 0 8.736 0 12c0 3.264.012 3.668.07 4.948.058 1.28.24 2.18.47 2.92.23.74.54 1.36 1.16 1.98.62.62 1.24.93 1.98 1.16.74.23 1.64.412 2.92.47C8.332 23.988 8.736 24 12 24s3.668-.012 4.948-.07c1.28-.058 2.18-.24 2.92-.47.74-.23 1.36-.54 1.98-1.16.62-.62.93-1.24 1.16-1.98.23-.74.412-1.64.47-2.92.058-1.28.07-1.684.07-4.948s-.012-3.668-.07-4.948c-.058-1.28-.24-2.18-.47-2.92-.23-.74-.54-1.36-1.16-1.98-.62-.62-1.24-.93-1.98-1.16-.74-.23-1.64-.412-2.92-.47C15.668.012 15.264 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm7.844-10.406a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-      </span>
-        Instagram
-    </a>
-    <a class="linktree-link mastodon" href="https://mastodon.social/@enovateurs_media" target="_blank" rel="me">
-      <span class="icon">
-        <!-- Mastodon SVG -->
-<svg  viewBox="-9 0 274 274" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
+/* Hero à arc */
+.hero{background:var(--jaune-100);border-top-left-radius:96px;padding:36px 24px 28px 32px;display:grid;gap:14px}
+.eyebrow{font-family:var(--display);font-size:13px;font-weight:700;color:var(--bleu-800);margin:0}
+.hero h1{font-size:28px;line-height:1.25;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--rouge-500)}
+.hero p{margin:0;color:var(--marron-850)}
+.stats{display:flex;flex-wrap:wrap;gap:8px 20px;margin:2px 0 4px;padding:0;list-style:none;font-size:14px;color:var(--marron-800)}
+.stats b{display:block;font-family:var(--display);font-size:20px;color:var(--rouge-500);line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 24px;border-radius:200px;font:700 16px/1.1 var(--display);text-decoration:none;transition:background .3s ease-in-out,color .3s ease-in-out}
+.btn-main{background:var(--rouge-500);color:var(--blanc);border:1px solid var(--rouge-500)}
+.btn-main:hover{background:var(--rouge-100);color:var(--rouge-500)}
+
+/* Sections */
+section{padding-block:36px 4px}
+.sec-head{display:grid;gap:8px;margin-bottom:18px}
+.sec-head h2{font-size:22px;line-height:1.3}
+.zz{display:block;width:72px;height:8px;background:var(--zz) repeat-x}
+.sec-head .zz{order:-1;margin-bottom:12px}
+.sec-head p{margin:0;color:var(--marron-850);font-size:15px}
+
+/* Liste pros */
+.offers{list-style:none;margin:0;padding:0;display:grid}
+.offers li+li{border-top:1px solid var(--jaune-200)}
+.offers a{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding-block:16px;text-decoration:none}
+.offers h3{font-size:17px;line-height:1.35}
+.offers p{grid-column:1;margin:0;font-size:15px;color:var(--marron-850);min-width:0}
+.offers .go{grid-column:2;grid-row:1/span 2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rouge-500);color:var(--rouge-500);display:grid;place-items:center;transition:background .3s ease-in-out}
+.offers a:hover h3{text-decoration:underline;text-decoration-color:var(--rouge-500);text-underline-offset:4px}
+.offers a:hover .go{background:var(--rouge-100)}
+
+.contact{margin-top:14px;background:var(--rouge-100);padding:24px;border-top-right-radius:40px;display:grid;gap:20px}
+.contact-main{display:grid;gap:10px;min-width:0}
+.contact h3{font-size:20px}
+.contact-main>p{margin:0;color:var(--marron-850);font-size:15px}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px}
+.offre-jour{margin:0;font-size:15px;color:var(--bleu-800)}
+.offre-jour b{font-family:var(--display)}
+.addr{margin:0;font-size:14px;color:var(--marron-800);user-select:all;word-break:break-all}
+.plaquette{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--blanc);text-decoration:none;align-self:start}
+.plaquette .doc{flex:none;width:44px;height:56px;display:grid;place-items:center;border:1px solid var(--rouge-500);border-top-right-radius:12px;font:700 12px/1 var(--display);color:var(--rouge-500)}
+.plaquette b{display:block;font-family:var(--display);font-size:16px;color:var(--marron-900)}
+.plaquette b+span{font-size:14px;color:var(--marron-850)}
+.plaquette:hover b{text-decoration:underline;text-decoration-color:var(--rouge-500);text-underline-offset:4px}
+@media (min-width:900px){.contact{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;padding:32px 40px;gap:40px}}
+
+/* Réseaux */
+.social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.social a{display:grid;justify-items:center;gap:8px;padding:16px 6px 12px;background:var(--jaune-100);border-radius:16px;text-decoration:none;font:700 14px/1.2 var(--display);text-align:center;transition:background .3s ease-in-out}
+.social a:hover{background:var(--jaune-200)}
+.social svg{width:30px;height:30px;display:block}
+.social li.wide{grid-column:1/-1}
+.social li.wide a{grid-auto-flow:column;justify-content:center;align-items:center;padding:14px}
+
+/* Engagement */
+.engage{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.engage a{display:grid;gap:4px;padding:16px 18px;border:1px dashed var(--bleu-800);border-radius:16px;text-decoration:none;color:var(--bleu-800)}
+.engage a b{font-family:var(--display);font-size:16px}
+.engage a span{font-size:14px;color:var(--marron-850)}
+.engage a:hover{background:var(--bleu-100)}
+
+/* Je préviens… */
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.who label{cursor:pointer}
+.who input{position:absolute;opacity:0;pointer-events:none}
+.who span{display:inline-block;padding:8px 14px;border:1px dashed var(--marron-800);border-radius:16px;font:700 14px/1.2 var(--display);color:var(--marron-800);transition:background .3s ease-in-out}
+.who label:hover span{background:var(--jaune-100)}
+.who input:checked+span{background:var(--marron-900);border:1px solid var(--marron-900);color:var(--blanc)}
+.who input:focus-visible+span{outline:3px solid var(--rouge-500);outline-offset:2px}
+.msg-label{display:block;font:700 14px/1.2 var(--display);color:var(--marron-800);margin:10px 0 6px}
+.msg-subject,textarea{width:100%;font:15px/1.5 var(--body);color:var(--marron-900);background:var(--blanc);border:1px solid var(--marron-800);border-radius:4px;padding:10px 12px}
+textarea{resize:vertical;min-height:150px}
+.msg-subject:focus,textarea:focus{outline:2px solid var(--rouge-500);outline-offset:1px}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.send svg{width:20px;height:20px}
+.send svg path{fill:currentColor}
+.btn-line{background:var(--blanc);color:var(--marron-900);border:1px solid var(--marron-800);cursor:pointer}
+.btn-line:hover{background:var(--rouge-100);color:var(--rouge-500);border-color:var(--rouge-500)}
+.hint{font-size:14px;color:var(--marron-800);margin:10px 0 0}
+
+/* Articles : un seul bloc compact */
+.reads{background:var(--rouge-100);padding:8px 20px}
+.reads ul{list-style:none;margin:0;padding:0}
+.reads li{border-bottom:1px solid var(--rouge-200)}
+.reads a{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-block:12px;text-decoration:none}
+.reads h3{font-size:16px;line-height:1.4;flex:1 1 200px;min-width:0}
+.reads a{flex-wrap:nowrap;align-items:center}
+.reads .txt{display:grid;gap:6px;justify-items:start;min-width:0}
+.thumb{flex:none;width:96px;height:64px;object-fit:cover}
+.reads a:hover h3{text-decoration:underline;text-decoration-color:var(--rouge-500);text-underline-offset:4px}
+.pill{font:700 12px/1 var(--display);color:var(--rouge-600);border:1px dashed var(--rouge-500);border-radius:16px;padding:6px 10px;background:var(--blanc);white-space:nowrap}
+.reads summary{cursor:pointer;padding-block:12px;font:700 15px/1.2 var(--display);color:var(--rouge-600)}
+.reads details[open] summary{border-bottom:1px solid var(--rouge-200)}
+.reads details li:last-child{border-bottom:0}
+.more{margin:16px 0 0}
+
+/* Ordinateur : même contenu, mis en grille sur toute la largeur */
+@media (min-width:900px){
+  .wrap{max-width:1180px}
+  .top img{height:72px}
+  .hero{border-top-left-radius:264px;padding:56px 56px 48px 120px;grid-template-columns:minmax(0,1fr) auto;column-gap:48px;align-items:end}
+  .hero>*{grid-column:1}
+  .hero h1{font-size:clamp(32px,3.6vw,42px);line-height:1.2}
+  .hero p{font-size:18px}
+  .hero .stats{grid-column:2;grid-row:2/span 2;flex-direction:column;gap:20px;font-size:16px}
+  .hero .stats b{font-size:42px}
+  section{padding-block:56px 8px}
+  .sec-head h2{font-size:32px}
+  .offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px}
+  .offers li+li{border-top:0}
+  .offers li{border-top:1px solid var(--jaune-200)}
+  .offers a{align-content:start;grid-template-columns:1fr;height:100%}
+  .offers .go{grid-column:1;grid-row:auto;margin-top:8px}
+  .relay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:48px;align-items:start}
+  .relay>.sec-head{grid-column:1;grid-row:1}
+  .relay>.who{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start}
+  .relay>.compose{grid-column:2;grid-row:1/span 2}
+  .compose>.msg-label:first-child{margin-top:0}
+  .social{grid-template-columns:repeat(9,minmax(0,1fr))}
+  .engage{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+}
+
+/* Presse */
+.press{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.press a{display:grid;gap:10px;align-content:start;justify-items:start;height:100%;padding:16px;border:1px solid var(--jaune-200);text-decoration:none;font-size:14px;line-height:1.4;color:var(--marron-850)}
+.press img{height:44px;width:auto;max-width:100%;object-fit:contain}
+.press a:hover{background:var(--jaune-100)}
+.contrib{margin:16px 0 0;font-size:15px;color:var(--marron-850)}
+.contrib a{color:var(--rouge-600)}
+.sup{font:700 14px/1.2 var(--display);color:var(--marron-900)}
+.sup-logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.sup-logos img.galileo{height:36px}
+@media (min-width:900px){.press{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+footer{margin-top:40px;background:var(--jaune-200)}
+footer .wrap{padding-block:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:16px;font-size:14px;color:var(--marron-800)}
+footer img{height:56px;width:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+
+<header class="wrap top">
+  <img src="social-assets/9c71851c3d20.svg" alt="Les e-novateurs">
+  <a class="site" href="https://les-enovateurs.com">les-enovateurs.com →</a>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="eyebrow">Média indépendant · association d'intérêt général</p>
+    <h1>Le numérique responsable<br><em>décrypté</em> pour guider<br>vos décisions</h1>
+    <p>Articles, veille réglementaire, interviews et guides pratiques. Sans publicité ni traceur, en français et en anglais.</p>
+    <ul class="stats">
+      <li><b>70 000</b>visiteurs⸱euses par an</li>
+      <li><b>60+</b>plumes en France et ailleurs</li>
+    </ul>
+    <div><a class="btn btn-main" href="https://les-enovateurs.com/newsletters">Recevoir la newsletter mensuelle</a></div>
+  </div>
+
+  <section aria-labelledby="pros">
+    <div class="sec-head">
+      <h2 id="pros">Pour votre organisation</h2>
+      <span class="zz" aria-hidden="true"></span>
+    </div>
+    <ul class="offers">
+      <li><a href="https://les-enovateurs.com/ateliers">
+        <h3>Ateliers et conférences pour vos équipes</h3>
+        <p>Vie privée, cybersécurité, IA, désinformation… des formats à la carte, ludiques et concrets.</p>
+        <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="https://les-enovateurs.com/abonnement">
+        <h3>Abonnement pour vos équipes</h3>
+        <p>Accès à tout le média et veille ciblée sur votre secteur, sur devis.</p>
+        <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+      <li><a href="https://unlock-my-data.com">
+        <h3>Vos applications à la loupe</h3>
+        <p>Permissions, traceurs, SDK tiers : nous analysons vos applications Android avec Unlock My Data.</p>
+        <span class="go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+    </ul>
+    <div class="contact">
+      <div class="contact-main">
+        <h3>Parlons de votre projet</h3>
+        <p>Atelier, abonnement d'équipe ou audit de vos applications : écrivez-nous, une personne de l'équipe prendra contact avec vous et conviendra d'un moment pour échanger.</p>
+        <div class="contact-actions">
+          <a class="btn btn-main" href="devis.html">Demander un devis</a>
+          <a class="btn btn-line" href="mailto:bonjour@les-enovateurs.com?subject=Rencontre%20sur%20votre%20stand">Nous écrire</a>
+                  </div>
+        <p class="offre-jour" data-offre hidden><b>Offre du jour : −10 %</b> sur votre devis si vous faites la demande aujourd'hui.</p>
+        <p class="addr" id="mail">bonjour@les-enovateurs.com</p>
+      </div>
+      <a class="plaquette" href="flyer-pro.pdf">
+        <span class="doc" aria-hidden="true">PDF</span>
+        <span><b>Notre plaquette pour les professionnel⸱les</b><span>Offres, ateliers et chiffres clés</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="relayer" class="relay">
+    <div class="sec-head">
+      <h2 id="relayer">J'en parle à…</h2>
+      <span class="zz" aria-hidden="true"></span>
+      <p>Une bonne idée, ça se partage.<br>Choisissez à qui en parler : le message est prêt,<br>il ne reste qu'à l'adapter.</p>
+    </div>
+    <div class="who" role="radiogroup" aria-label="À qui en parler">
+      <label><input type="radio" name="who" id="who-tech" value="tech" checked><span>l'équipe tech</span></label>
+      <label><input type="radio" name="who" id="who-rse" value="rse"><span>l'équipe RSE</span></label>
+      <label><input type="radio" name="who" id="who-mecenat" value="mecenat"><span>le mécénat ou la fondation</span></label>
+      <label><input type="radio" name="who" id="who-rh" value="rh"><span>les RH et la formation</span></label>
+      <label><input type="radio" name="who" id="who-manager" value="manager"><span>ma ou mon manager</span></label>
+    </div>
+    <div class="compose">
+    <label class="msg-label" for="msg-subject">Objet</label>
+    <input id="msg-subject" class="msg-subject" type="text">
+    <label class="msg-label" for="msg">Message</label>
+    <textarea id="msg" rows="7"></textarea>
+    <div class="send">
+      <a class="btn btn-main" id="send-mail" href="#"><svg aria-hidden="true" focusable="false" fill="#000000"  viewBox="0 0 22 22" xmlns="http://www.w3.org/2000/svg"><path d="M1 5H2V4H20V5H21V18H20V19H2V18H1V5M3 17H19V9H18V10H16V11H14V12H12V13H10V12H8V11H6V10H4V9H3V17M19 6H3V7H5V8H7V9H9V10H13V9H15V8H17V7H19V6Z" /></svg>Par mail</a>
+      <a class="btn btn-line" id="send-teams" href="#" target="_blank" rel="noopener">Dans Teams</a>
+      <button class="btn btn-line" id="send-copy" type="button">Copier pour Slack</button>
+      <button class="btn btn-line" id="send-share" type="button" hidden>Autre application…</button>
+    </div>
+    <p class="hint" id="send-hint" aria-live="polite">Slack et Mattermost n'acceptent pas de message prérempli : copiez-le, puis collez-le dans la conversation.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="lire">
+    <div class="sec-head">
+      <h2 id="lire">À lire avant votre prochaine réunion</h2>
+      <span class="zz" aria-hidden="true"></span>
+      <p>Une sélection de nos articles pour vos équipes.</p>
+    </div>
+    <div class="reads">
+      <ul>
+        <li><a href="https://les-enovateurs.com/precautions-discussion-ia-generative"><img class="thumb" src="social-assets/9d37ad2661e7.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">DSI et toutes les équipes</span><h3>Les précautions de base à prendre quand on discute avec une IA générative</h3></span></a></li>
+        <li><a href="https://les-enovateurs.com/empreinte-carbone-appareils-numeriques-avant-allumer"><img class="thumb" src="social-assets/1d862b5bfee4.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">RSE et achats IT</span><h3>Empreinte carbone des appareils numériques : l'essentiel se joue avant même de les allumer</h3></span></a></li>
+        <li><a href="https://les-enovateurs.com/datacenters-opacite-entretenue-beaucoup-acteurs-il-faut-y-remedier"><img class="thumb" src="social-assets/3e5ded9bb0b9.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">RSE et achats IT</span><h3>Datacenters : « l'opacité sur ce sujet est entretenue par beaucoup d'acteurs : il faut y remédier »</h3></span></a></li>
+      </ul>
+      <details>
+        <summary>3 autres lectures</summary>
+        <ul>
+          <li><a href="https://les-enovateurs.com/management-algorithmique-nouveau-visage-exploitation-travail"><img class="thumb" src="social-assets/61f5e66508f3.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">RH et direction</span><h3>Management algorithmique : le nouveau visage de l'exploitation au travail</h3></span></a></li>
+          <li><a href="https://les-enovateurs.com/notifications-boulot-pourrissent-weekend"><img class="thumb" src="social-assets/90eae64c91e7.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">RH et managers</span><h3>Quand les notifications du boulot pourrissent vos week-ends</h3></span></a></li>
+          <li><a href="https://les-enovateurs.com/fuite-donnees-personnelles-comment-reagir-sans-paniquer"><img class="thumb" src="social-assets/3fe5d95ace27.jpg" alt="" loading="lazy" width="96" height="64"><span class="txt"><span class="pill">Sécurité</span><h3>Fuite de données personnelles : comment réagir sans paniquer</h3></span></a></li>
+        </ul>
+      </details>
+    </div>
+    <p class="more"><a class="btn btn-line" href="https://les-enovateurs.com/abonnement">Tout lire avec un abonnement d'équipe</a></p>
+  </section>
+
+  <section aria-labelledby="suivre">
+    <div class="sec-head">
+      <h2 id="suivre">Suivez-nous</h2>
+      <span class="zz" aria-hidden="true"></span>
+    </div>
+    <ul class="social">
+      <li><a href="https://www.linkedin.com/company/les-enovateurs"><svg aria-hidden="true" focusable="false" fill="#0a66c2" viewBox="0 0 24 24"><path d="M19 0h-14c-2.76 0-5 2.24-5 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5v-14c0-2.76-2.24-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.27c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76 1.75.79 1.75 1.76-.78 1.76-1.75 1.76zm13.5 11.27h-3v-5.6c0-1.34-.03-3.07-1.87-3.07-1.87 0-2.16 1.46-2.16 2.97v5.7h-3v-10h2.89v1.36h.04c.4-.75 1.37-1.54 2.82-1.54 3.01 0 3.57 1.98 3.57 4.56v5.62z"/></svg>LinkedIn</a></li>
+      <li><a href="https://mastodon.social/@enovateurs_media" rel="me"><svg aria-hidden="true" focusable="false"  viewBox="-9 0 274 274" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" preserveAspectRatio="xMidYMid">
 		<g>
 				<path d="M249.874103,164.084793 C246.121107,183.392442 216.260831,204.522765 181.966269,208.61788 C164.083135,210.751705 146.475762,212.712995 127.700462,211.851797 C96.9952088,210.444977 72.7666374,204.522765 72.7666374,204.522765 C72.7666374,207.511889 72.9509692,210.357972 73.3196328,213.019724 C77.3115222,243.322396 103.36719,245.137696 128.048481,245.984147 C152.959817,246.836498 175.141568,239.842212 175.141568,239.842212 L176.164978,262.363134 C176.164978,262.363134 158.740462,271.719816 127.700462,273.440737 C110.584149,274.381567 89.33143,273.010138 64.5778816,266.458249 C10.8916144,252.248479 1.65880329,195.021567 0.246084399,136.955576 C-0.184514679,119.715392 0.080923109,103.458802 0.080923109,89.8624885 C0.080923109,30.4870046 38.9837803,13.0831336 38.9837803,13.0831336 C58.5996328,4.07447005 92.258619,0.286082949 127.250693,0 L128.110416,0 C163.10249,0.286082949 196.783596,4.07447005 216.397974,13.0831336 C216.397974,13.0831336 255.299356,30.4870046 255.299356,89.8624885 C255.299356,89.8624885 255.787467,133.670046 249.874103,164.084793" fill="#3088D4">
 
@@ -176,240 +293,59 @@
 
 </path>
 		</g>
-</svg>      </span>
-        Mastodon
-    </a>
-    <a class="linktree-link whatsapp" href="https://whatsapp.com/channel/0029Vandxg860eBZpbSNSt18" target="_blank">
-      <span class="icon">
-        <!-- WhatsApp SVG -->
-<svg viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+</svg>Mastodon</a></li>
+      <li><a href="https://bsky.app/profile/les-enovateurs.com"><svg aria-hidden="true" focusable="false" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+     viewBox="0 0 500 500" style="enable-background:new 0 0 500 500;" xml:space="preserve">
 
-    <title>Whatsapp-color</title>
-    <desc>Created with Sketch.</desc>
+<g>
+	<linearGradient id="bsky-g" gradientUnits="userSpaceOnUse" x1="250" y1="421.9627" x2="250" y2="18.9327">
+		<stop  offset="0" style="stop-color:#57B8FF"/>
+		<stop  offset="1" style="stop-color:#0C7CFF"/>
+	</linearGradient>
+	<path fill="url(#bsky-g)" d="M250,465.1L250,465.1c-118.8,0-215.1-96.3-215.1-215.1v0c0-118.8,96.3-215.1,215.1-215.1h0
+		c118.8,0,215.1,96.3,215.1,215.1v0C465.1,368.8,368.8,465.1,250,465.1z"/>
+	<path fill="#fff" d="M165.3,136c34.3,25.8,71.2,78,84.7,106c13.5-28,50.4-80.2,84.7-106c24.8-18.6,64.9-33,64.9,12.8
+		c0,9.1-5.2,76.8-8.3,87.7c-10.7,38.2-49.6,47.9-84.2,42c60.5,10.3,75.9,44.4,42.7,78.5c-63.1,64.8-90.7-16.3-97.8-37
+		c-1.3-3.8-1.9-5.6-1.9-4.1c0-1.5-0.6,0.3-1.9,4.1c-7.1,20.8-34.7,101.8-97.8,37c-33.2-34.1-17.9-68.2,42.7-78.5
+		c-34.6,5.9-73.5-3.8-84.2-42c-3.1-11-8.3-78.6-8.3-87.7C100.4,103,140.5,117.4,165.3,136L165.3,136z"/>
+</g>
+</svg>Bluesky</a></li>
+      <li><a href="https://www.youtube.com/@les.e-novateurs"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="#FF3D00" d="M43.2,33.9c-0.4,2.1-2.1,3.7-4.2,4c-3.3,0.5-8.8,1.1-15,1.1c-6.1,0-11.6-0.6-15-1.1c-2.1-0.3-3.8-1.9-4.2-4C4.4,31.6,4,28.2,4,24c0-4.2,0.4-7.6,0.8-9.9c0.4-2.1,2.1-3.7,4.2-4C12.3,9.6,17.8,9,24,9c6.2,0,11.6,0.6,15,1.1c2.1,0.3,3.8,1.9,4.2,4c0.4,2.3,0.9,5.7,0.9,9.9C44,28.2,43.6,31.6,43.2,33.9z"/><path fill="#FFF" d="M20 31L20 17 32 24z"/></svg>YouTube</a></li>
+      <li><a href="https://www.instagram.com/enovateurs.media/"><svg aria-hidden="true" focusable="false" fill="#c13584" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.584.012 4.85.07 1.17.056 1.97.24 2.43.41.59.22 1.01.48 1.45.92.44.44.7.86.92 1.45.17.46.354 1.26.41 2.43.058 1.266.07 1.65.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.41 2.43-.22.59-.48 1.01-.92 1.45-.44.44-.86.7-1.45.92-.46.17-1.26.354-2.43.41-1.266.058-1.65.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.43-.41-.59-.22-1.01-.48-1.45-.92-.44-.44-.7-.86-.92-1.45-.17-.46-.354-1.26-.41-2.43C2.212 15.634 2.2 15.25 2.2 12s.012-3.584.07-4.85c.056-1.17.24-1.97.41-2.43.22-.59.48-1.01.92-1.45.44-.44.86-.7 1.45-.92.46-.17 1.26-.354 2.43-.41C8.416 2.212 8.8 2.2 12 2.2zm0-2.2C8.736 0 8.332.012 7.052.07 5.77.128 4.87.31 4.13.54c-.74.23-1.36.54-1.98 1.16-.62.62-.93 1.24-1.16 1.98-.23.74-.412 1.64-.47 2.92C.012 8.332 0 8.736 0 12c0 3.264.012 3.668.07 4.948.058 1.28.24 2.18.47 2.92.23.74.54 1.36 1.16 1.98.62.62 1.24.93 1.98 1.16.74.23 1.64.412 2.92.47C8.332 23.988 8.736 24 12 24s3.668-.012 4.948-.07c1.28-.058 2.18-.24 2.92-.47.74-.23 1.36-.54 1.98-1.16.62-.62.93-1.24 1.16-1.98.23-.74.412-1.64.47-2.92.058-1.28.07-1.684.07-4.948s-.012-3.668-.07-4.948c-.058-1.28-.24-2.18-.47-2.92-.23-.74-.54-1.36-1.16-1.98-.62-.62-1.24-.93-1.98-1.16-.74-.23-1.64-.412-2.92-.47C15.668.012 15.264 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm7.844-10.406a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</a></li>
+      <li><a href="https://www.threads.net/@enovateurs.media"><svg aria-hidden="true" focusable="false" aria-label="Threads" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"><path fill="#433231" d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"></path></svg>Threads</a></li>
+      <li><a href="https://whatsapp.com/channel/0029Vandxg860eBZpbSNSt18"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+
+    
+    
     <defs>
 
 </defs>
-    <g id="Icons" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+    <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
         <g id="Color-" transform="translate(-700.000000, -360.000000)" fill="#67C15E">
             <path d="M723.993033,360 C710.762252,360 700,370.765287 700,383.999801 C700,389.248451 701.692661,394.116025 704.570026,398.066947 L701.579605,406.983798 L710.804449,404.035539 C714.598605,406.546975 719.126434,408 724.006967,408 C737.237748,408 748,397.234315 748,384.000199 C748,370.765685 737.237748,360.000398 724.006967,360.000398 L723.993033,360.000398 L723.993033,360 Z M717.29285,372.190836 C716.827488,371.07628 716.474784,371.034071 715.769774,371.005401 C715.529728,370.991464 715.262214,370.977527 714.96564,370.977527 C714.04845,370.977527 713.089462,371.245514 712.511043,371.838033 C711.806033,372.557577 710.056843,374.23638 710.056843,377.679202 C710.056843,381.122023 712.567571,384.451756 712.905944,384.917648 C713.258648,385.382743 717.800808,392.55031 724.853297,395.471492 C730.368379,397.757149 732.00491,397.545307 733.260074,397.27732 C735.093658,396.882308 737.393002,395.527239 737.971421,393.891043 C738.54984,392.25405 738.54984,390.857171 738.380255,390.560912 C738.211068,390.264652 737.745308,390.095816 737.040298,389.742615 C736.335288,389.389811 732.90737,387.696673 732.25849,387.470894 C731.623543,387.231179 731.017259,387.315995 730.537963,387.99333 C729.860819,388.938653 729.198006,389.89831 728.661785,390.476494 C728.238619,390.928051 727.547144,390.984595 726.969123,390.744481 C726.193254,390.420348 724.021298,389.657798 721.340985,387.273388 C719.267356,385.42535 717.856938,383.125756 717.448104,382.434484 C717.038871,381.729275 717.405907,381.319529 717.729948,380.938852 C718.082653,380.501232 718.421026,380.191036 718.77373,379.781688 C719.126434,379.372738 719.323884,379.160897 719.549599,378.681068 C719.789645,378.215575 719.62006,377.735746 719.450874,377.382942 C719.281687,377.030139 717.871269,373.587317 717.29285,372.190836 Z" id="Whatsapp">
 
 </path>
         </g>
     </g>
-</svg>      </span>
-        WhatsApp
-    </a>
-    <a class="linktree-link telegram" href="https://t.me/enovateurs" target="_blank">
-      <span class="icon">
-        <!-- Telegram SVG -->
-<svg viewBox="0 0 100 100" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+</svg>WhatsApp</a></li>
+      <li><a href="https://t.me/enovateurs"><svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 
-<style type="text/css">
-	.st0{fill:#FFFFFF;}
-    .st1{fill:#F5BB41;}
-    .st2{fill:#2167D1;}
-    .st3{fill:#3D84F3;}
-    .st4{fill:#4CA853;}
-    .st5{fill:#398039;}
-    .st6{fill:#D74F3F;}
-    .st7{fill:#D43C89;}
-    .st8{fill:#B2005F;}
-    .st9{fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
 
-    .st10{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#000000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
 
-    .st11{fill-rule:evenodd;clip-rule:evenodd;fill:none;stroke:#040404;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:10;}
-    .st12{fill-rule:evenodd;clip-rule:evenodd;}
-    .st13{fill-rule:evenodd;clip-rule:evenodd;fill:#040404;}
-    .st14{fill:url(#SVGID_1_);}
-    .st15{fill:url(#SVGID_2_);}
-    .st16{fill:url(#SVGID_3_);}
-    .st17{fill:url(#SVGID_4_);}
-    .st18{fill:url(#SVGID_5_);}
-    .st19{fill:url(#SVGID_6_);}
-    .st20{fill:url(#SVGID_7_);}
-    .st21{fill:url(#SVGID_8_);}
-    .st22{fill:url(#SVGID_9_);}
-    .st23{fill:url(#SVGID_10_);}
-    .st24{fill:url(#SVGID_11_);}
-    .st25{fill:url(#SVGID_12_);}
-    .st26{fill:url(#SVGID_13_);}
-    .st27{fill:url(#SVGID_14_);}
-    .st28{fill:url(#SVGID_15_);}
-    .st29{fill:url(#SVGID_16_);}
-    .st30{fill:url(#SVGID_17_);}
-    .st31{fill:url(#SVGID_18_);}
-    .st32{fill:url(#SVGID_19_);}
-    .st33{fill:url(#SVGID_20_);}
-    .st34{fill:url(#SVGID_21_);}
-    .st35{fill:url(#SVGID_22_);}
-    .st36{fill:url(#SVGID_23_);}
-    .st37{fill:url(#SVGID_24_);}
-    .st38{fill:url(#SVGID_25_);}
-    .st39{fill:url(#SVGID_26_);}
-    .st40{fill:url(#SVGID_27_);}
-    .st41{fill:url(#SVGID_28_);}
-    .st42{fill:url(#SVGID_29_);}
-    .st43{fill:url(#SVGID_30_);}
-    .st44{fill:url(#SVGID_31_);}
-    .st45{fill:url(#SVGID_32_);}
-    .st46{fill:url(#SVGID_33_);}
-    .st47{fill:url(#SVGID_34_);}
-    .st48{fill:url(#SVGID_35_);}
-    .st49{fill:url(#SVGID_36_);}
-    .st50{fill:url(#SVGID_37_);}
-    .st51{fill:url(#SVGID_38_);}
-    .st52{fill:url(#SVGID_39_);}
-    .st53{fill:url(#SVGID_40_);}
-    .st54{fill:url(#SVGID_41_);}
-    .st55{fill:url(#SVGID_42_);}
-    .st56{fill:url(#SVGID_43_);}
-    .st57{fill:url(#SVGID_44_);}
-    .st58{fill:url(#SVGID_45_);}
-    .st59{fill:#040404;}
-    .st60{fill:url(#SVGID_46_);}
-    .st61{fill:url(#SVGID_47_);}
-    .st62{fill:url(#SVGID_48_);}
-    .st63{fill:url(#SVGID_49_);}
-    .st64{fill:url(#SVGID_50_);}
-    .st65{fill:url(#SVGID_51_);}
-    .st66{fill:url(#SVGID_52_);}
-    .st67{fill:url(#SVGID_53_);}
-    .st68{fill:url(#SVGID_54_);}
-    .st69{fill:url(#SVGID_55_);}
-    .st70{fill:url(#SVGID_56_);}
-    .st71{fill:url(#SVGID_57_);}
-    .st72{fill:url(#SVGID_58_);}
-    .st73{fill:url(#SVGID_59_);}
-    .st74{fill:url(#SVGID_60_);}
-    .st75{fill:url(#SVGID_61_);}
-    .st76{fill:url(#SVGID_62_);}
-    .st77{fill:none;stroke:#000000;stroke-width:3;stroke-miterlimit:10;}
-    .st78{fill:none;stroke:#FFFFFF;stroke-miterlimit:10;}
-    .st79{fill:#4BC9FF;}
-    .st80{fill:#5500DD;}
-    .st81{fill:#FF3A00;}
-    .st82{fill:#E6162D;}
-    .st83{fill:#F1F1F1;}
-    .st84{fill:#FF9933;}
-    .st85{fill:#B92B27;}
-    .st86{fill:#00ACED;}
-    .st87{fill:#BD2125;}
-    .st88{fill:#1877F2;}
-    .st89{fill:#6665D2;}
-    .st90{fill:#CE3056;}
-    .st91{fill:#5BB381;}
-    .st92{fill:#61C3EC;}
-    .st93{fill:#E4B34B;}
-    .st94{fill:#181EF2;}
-    .st95{fill:#FF0000;}
-    .st96{fill:#FE466C;}
-    .st97{fill:#FA4778;}
-    .st98{fill:#FF7700;}
-    .st99{fill-rule:evenodd;clip-rule:evenodd;fill:#1F6BF6;}
-    .st100{fill:#520094;}
-    .st101{fill:#4477E8;}
-    .st102{fill:#3D1D1C;}
-    .st103{fill:#FFE812;}
-    .st104{fill:#344356;}
-    .st105{fill:#00CC76;}
-    .st106{fill-rule:evenodd;clip-rule:evenodd;fill:#345E90;}
-    .st107{fill:#1F65D8;}
-    .st108{fill:#EB3587;}
-    .st109{fill-rule:evenodd;clip-rule:evenodd;fill:#603A88;}
-    .st110{fill:#E3CE99;}
-    .st111{fill:#783AF9;}
-    .st112{fill:#FF515E;}
-    .st113{fill:#FF4906;}
-    .st114{fill:#503227;}
-    .st115{fill:#4C7BD9;}
-    .st116{fill:#69C9D0;}
-    .st117{fill:#1B92D1;}
-    .st118{fill:#EB4F4A;}
-    .st119{fill:#513728;}
-    .st120{fill:#FF6600;}
-    .st121{fill-rule:evenodd;clip-rule:evenodd;fill:#B61438;}
-    .st122{fill:#FFFC00;}
-    .st123{fill:#141414;}
-    .st124{fill:#94D137;}
-    .st125{fill-rule:evenodd;clip-rule:evenodd;fill:#F1F1F1;}
-    .st126{fill-rule:evenodd;clip-rule:evenodd;fill:#66E066;}
-    .st127{fill:#2D8CFF;}
-    .st128{fill:#F1A300;}
-    .st129{fill:#4BA2F2;}
-    .st130{fill:#1A5099;}
-    .st131{fill:#EE6060;}
-    .st132{fill-rule:evenodd;clip-rule:evenodd;fill:#F48120;}
-    .st133{fill:#222222;}
-    .st134{fill:url(#SVGID_63_);}
-    .st135{fill:#0077B5;}
-    .st136{fill:#FFCC00;}
-    .st137{fill:#EB3352;}
-    .st138{fill:#F9D265;}
-    .st139{fill:#F5B955;}
-    .st140{fill:#DD2A7B;}
-    .st141{fill:#66E066;}
-    .st142{fill:#EB4E00;}
-    .st143{fill:#FFC794;}
-    .st144{fill:#B5332A;}
-    .st145{fill:#4E85EB;}
-    .st146{fill:#58A45C;}
-    .st147{fill:#F2BC42;}
-    .st148{fill:#D85040;}
-    .st149{fill:#464EB8;}
-    .st150{fill:#7B83EB;}
-</style>
-
-<g id="Layer_1"/>
+<g/>
 
 <g id="Layer_2">
 
 <g>
 
-<path class="st117" d="M88.723,12.142C76.419,17.238,23.661,39.091,9.084,45.047c-9.776,3.815-4.053,7.392-4.053,7.392    s8.345,2.861,15.499,5.007c7.153,2.146,10.968-0.238,10.968-0.238l33.62-22.652c11.922-8.107,9.061-1.431,6.199,1.431    c-6.199,6.2-16.452,15.975-25.036,23.844c-3.815,3.338-1.908,6.199-0.238,7.63c6.199,5.246,23.129,15.976,24.082,16.691    c5.037,3.566,14.945,8.699,16.452-2.146c0,0,5.961-37.435,5.961-37.435c1.908-12.637,3.815-24.321,4.053-27.659    C97.307,8.804,88.723,12.142,88.723,12.142z"/>
+<path fill="#1B92D1" d="M88.723,12.142C76.419,17.238,23.661,39.091,9.084,45.047c-9.776,3.815-4.053,7.392-4.053,7.392    s8.345,2.861,15.499,5.007c7.153,2.146,10.968-0.238,10.968-0.238l33.62-22.652c11.922-8.107,9.061-1.431,6.199,1.431    c-6.199,6.2-16.452,15.975-25.036,23.844c-3.815,3.338-1.908,6.199-0.238,7.63c6.199,5.246,23.129,15.976,24.082,16.691    c5.037,3.566,14.945,8.699,16.452-2.146c0,0,5.961-37.435,5.961-37.435c1.908-12.637,3.815-24.321,4.053-27.659    C97.307,8.804,88.723,12.142,88.723,12.142z"/>
 
 </g>
 
 </g>
 
-</svg>      </span>
-        Telegram
-    </a>
-    <a class="linktree-link threads" href="https://www.threads.net/@enovateurs.media" target="_blank">
-      <span class="icon">
-        <!-- Threads SVG (simple @ symbol) -->
-<svg aria-label="Threads" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg"><path class="x19hqcy" d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"></path></svg>      </span>
-        Threads
-    </a>
-    <a class="linktree-link bsky" href="https://bsky.app/profile/les-enovateurs.com" target="_blank">
-      <span class="icon">
-        <!-- Bluesky SVG (cloud) -->
-<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
-     viewBox="0 0 500 500" style="enable-background:new 0 0 500 500;" xml:space="preserve">
-<style type="text/css">
-	.st0{fill:url(#SVGID_1_);}
-    .st1{fill:#FFFFFF;}
-</style>
-<g>
-	<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="250" y1="421.9627" x2="250" y2="18.9327">
-		<stop  offset="0" style="stop-color:#57B8FF"/>
-		<stop  offset="1" style="stop-color:#0C7CFF"/>
-	</linearGradient>
-	<path class="st0" d="M250,465.1L250,465.1c-118.8,0-215.1-96.3-215.1-215.1v0c0-118.8,96.3-215.1,215.1-215.1h0
-		c118.8,0,215.1,96.3,215.1,215.1v0C465.1,368.8,368.8,465.1,250,465.1z"/>
-	<path class="st1" d="M165.3,136c34.3,25.8,71.2,78,84.7,106c13.5-28,50.4-80.2,84.7-106c24.8-18.6,64.9-33,64.9,12.8
-		c0,9.1-5.2,76.8-8.3,87.7c-10.7,38.2-49.6,47.9-84.2,42c60.5,10.3,75.9,44.4,42.7,78.5c-63.1,64.8-90.7-16.3-97.8-37
-		c-1.3-3.8-1.9-5.6-1.9-4.1c0-1.5-0.6,0.3-1.9,4.1c-7.1,20.8-34.7,101.8-97.8,37c-33.2-34.1-17.9-68.2,42.7-78.5
-		c-34.6,5.9-73.5-3.8-84.2-42c-3.1-11-8.3-78.6-8.3-87.7C100.4,103,140.5,117.4,165.3,136L165.3,136z"/>
-</g>
-</svg>
-      </span>
-        Bluesky
-    </a>
-    <a class="linktree-link rss" href="https://les-enovateurs.com/rss/posts.rss" target="_blank">
-      <span class="icon">
-        <!-- RSS SVG -->
-<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+</svg>Telegram</a></li>
+      <li><a href="https://les-enovateurs.com/rss/posts.rss"><svg aria-hidden="true" focusable="false" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      viewBox="0 0 455.731 455.731" xml:space="preserve">
 <g>
 	<rect x="0" y="0" style="fill:#F78422;" width="455.731" height="455.731"/>
@@ -422,24 +358,89 @@
 		<circle style="fill:#FFFFFF;" cx="109.833" cy="346.26" r="46.088"/>
 	</g>
 </g>
-</svg>
-      </span>
-        RSS
-    </a>
-    <a class="linktree-link" href="https://les-enovateurs.com" target="_blank">
-      <span class="icon">
-        <!-- RSS SVG -->
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" stroke-width="3" stroke="#000000" fill="none"><path d="M39.93,55.72A24.86,24.86,0,1,1,56.86,32.15a37.24,37.24,0,0,1-.73,6"/><path d="M37.86,51.1A47,47,0,0,1,32,56.7"/><path d="M32,7A34.14,34.14,0,0,1,43.57,30a34.07,34.07,0,0,1,.09,4.85"/><path d="M32,7A34.09,34.09,0,0,0,20.31,32.46c0,16.2,7.28,21,11.66,24.24"/><line x1="10.37" y1="19.9" x2="53.75" y2="19.9"/><line x1="32" y1="6.99" x2="32" y2="56.7"/><line x1="11.05" y1="45.48" x2="37.04" y2="45.48"/><line x1="7.14" y1="32.46" x2="56.86" y2="31.85"/><path d="M53.57,57,58,52.56l-8-8,4.55-2.91a.38.38,0,0,0-.12-.7L39.14,37.37a.39.39,0,0,0-.46.46L42,53.41a.39.39,0,0,0,.71.13L45.57,49Z"/></svg>
-      </span>
-        Découvre le média / les-enovateurs.com
-    </a>
-    <a class="linktree-link engage" href="engage.html" target="_blank">
-      <span class="icon">
-        <!-- Engage SVG (hand/heart) -->
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12.1 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54l-1.35 1.31z"/></svg>
-      </span>
-        Rejoins notre équipe
-    </a>
-</div>
-</body>
-</html>
+</svg>RSS</a></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="engager">
+    <div class="sec-head">
+      <h2 id="engager">S'engager avec nous</h2>
+      <span class="zz" aria-hidden="true"></span>
+    </div>
+    <div class="engage">
+      <a href="engage.html"><b>Rejoindre l'équipe</b><span>Bénévoles, journalistes, développeur·ses</span></a>
+      <a href="https://les-enovateurs.com/dons#dons"><b>Faire un don</b><span>Défiscalisé, pour un média libre</span></a>
+      <a href="https://les-enovateurs.com/agenda"><b>Nos prochains événements</b><span>L'agenda du numérique responsable</span></a>
+    </div>
+  </section>
+  <section aria-labelledby="presse">
+    <div class="sec-head">
+      <h2 id="presse">On parle de nous</h2>
+      <span class="zz" aria-hidden="true"></span>
+    </div>
+    <ul class="press">
+      <li><a href="https://www.youtube.com/watch?v=GrJzOkO5REc&amp;t=9s"><img src="social-assets/5b9c9618e690.webp" alt="Mediapart"><span>Les e-novateurs en vidéo</span></a></li>
+      <li><a href="https://www.leprogres.fr/science-et-technologie/2023/08/02/reduire-l-impact-du-numerique-sur-nos-vies-des-solutions-emergent"><img src="social-assets/b49a5228df86.svg" alt="Le Progrès"><span>Réduire l'impact du numérique sur nos vies</span></a></li>
+      <li><a href="https://www.archimag.com/le-kiosque/mensuel-archimag/PDF/mag-376-quel-avenir-pour-veille-ere-ia-generatives"><img src="social-assets/f5d6690e73c5.webp" alt="Archimag"><span>La veille à l'ère de l'IA générative</span></a></li>
+      <li><a href="https://www.rcf.fr/ecologie-et-solidarite/commune-planete-autour-de-lyon?episode=436759"><img src="social-assets/9bdd87d13737.webp" alt="RCF"><span>Commune planète, autour de Lyon</span></a></li>
+      <li><a href="https://www.radio-calade.fr/2024/05/24/les-enovateurs-un-regard-ethique-sur-les-technologies-et-les-donnees-personnelles/"><img src="social-assets/189b476b303a.webp" alt="Radio Calade"><span>Un regard éthique sur la tech et les données</span></a></li>
+      <li><a href="https://mesinfos.fr/69400-villefranche-sur-saone/lire-pour-reduire-son-empreinte-numerique-avec-jeremy-et-louise-pastouret-182084.html"><img src="social-assets/bd8a07f14e30.svg" alt="Le Patriote Beaujolais"><span>Lire pour réduire son empreinte numérique</span></a></li>
+    </ul>
+    <p class="contrib">Nous avons aussi contribué au <a href="https://www.greenit.fr/2025/06/23/le-collectif-green-it-publie-la-5eme-edition-du-referentiel-ecoconception-web-les-115-bonnes-pratiques/">référentiel d'écoconception web de GreenIT</a> (5ᵉ édition, 2025) et au <a href="https://les-enovateurs.com/association/contribution/refentiel_general_IA_frugale_AFNOR.pdf">référentiel général pour l'IA frugale</a> de l'AFNOR et du ministère de l'Écologie (2024). <a href="https://les-enovateurs.com/presse">Espace presse</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sup">Ils nous soutiennent</span>
+    <div class="sup-logos">
+      <img src="social-assets/43338f7a65e2.webp" alt="Soutenu par le ministère de la Culture">
+      <a href="https://www.cloudflare.com/fr-fr/galileo/"><img class="galileo" src="social-assets/3ce6788650f9.svg" alt="Cloudflare Project Galileo"></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Offre salon : visible le jour J seulement (#offre pour la prévisualiser)
+const OFFRE_JOUR = '2026-12-03';
+const today = new Date().toLocaleDateString('sv-SE');
+if (today === OFFRE_JOUR || location.hash === '#offre') document.querySelectorAll('[data-offre]').forEach(e => e.hidden = false);
+
+const PAGE = 'https://ttb.les-enovateurs.com/social.html';
+const MSG = {
+  tech: ["Un outil pour auditer nos applications : Unlock My Data",
+    "Bonjour,\n\nJe viens de tomber sur un outil libre qui devrait vous plaire : Unlock My Data, porté par l'association Les e-novateurs. Il analyse les applications Android : permissions, traceurs, SDK tiers, et pays où partent les données.\n\nÇa vaudrait le coup d'y jeter un œil pour nos applications. Ils proposent aussi un pilote d'analyse sur devis.\n\nhttps://unlock-my-data.com"],
+  rse: ["Un média pour notre veille numérique responsable",
+    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable. Ils proposent des articles, de la veille réglementaire et des guides pratiques, sans publicité ni traceur.\n\nLeur newsletter mensuelle peut nourrir notre veille RSE, et ils animent aussi des ateliers pour les équipes.\n\n" + PAGE],
+  mecenat: ["Une association à soutenir : Les e-novateurs",
+    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, d'intérêt général et soutenue par le ministère de la Culture. Elle fait notamment de l'éducation aux médias dans les collèges et lycées avec MediaLab, où les élèves créent leur propre média.\n\nLes entreprises et fondations peuvent financer ces interventions, et les dons sont défiscalisés. Ça pourrait entrer dans notre politique de mécénat.\n\nhttps://les-enovateurs.com/dons"],
+  rh: ["Des ateliers numérique responsable pour nos équipes",
+    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, qui anime des ateliers et conférences pour les équipes : protection de la vie privée, cybersécurité, IA, désinformation, réseaux sociaux.\n\nLe format est ludique et concret : chaque participant repart en ayant paramétré ses propres applications.\n\nhttps://les-enovateurs.com/ateliers"],
+  manager: ["Un abonnement d'équipe pour notre veille",
+    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable, sans publicité ni traceur. Ils proposent un abonnement pour toute l'équipe, avec une veille ciblée sur notre secteur (sur devis).\n\nJe pense que ça nous ferait gagner du temps sur la veille réglementaire et l'IA.\n\nhttps://les-enovateurs.com/abonnement"]
+};
+const $ = id => document.getElementById(id);
+const subj = $('msg-subject'), body = $('msg'), hint = $('send-hint');
+const HINT = hint.textContent;
+function link() {
+  $('send-mail').href = 'mailto:?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(body.value);
+  const url = (body.value.match(/https:\/\/\S+/g) || [PAGE]).pop();
+  $('send-teams').href = 'https://teams.microsoft.com/share?href=' + encodeURIComponent(url) + '&msgText=' + encodeURIComponent(body.value) + '&preview=true';
+}
+function pick(k) { [subj.value, body.value] = MSG[k]; link(); }
+document.querySelectorAll('input[name=who]').forEach(r => r.addEventListener('change', () => pick(r.value)));
+subj.addEventListener('input', link); body.addEventListener('input', link);
+pick(document.querySelector('input[name=who]:checked').value);
+
+$('send-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(body.value); hint.textContent = 'Message copié. Collez-le dans Slack, Mattermost ou ailleurs.'; }
+  catch { body.select(); hint.textContent = 'Message sélectionné : copiez-le avec Ctrl+C ou Cmd+C.'; }
+  setTimeout(() => hint.textContent = HINT, 4000);
+});
+if (navigator.share) {
+  $('send-share').hidden = false;
+  $('send-share').addEventListener('click', () => navigator.share({ title: subj.value, text: body.value }).catch(() => {}));
+}
+</script>
+
+</body></html>
