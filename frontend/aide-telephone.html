@@ -1,235 +1,72 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trouver la date de mon téléphone · Les e-novateurs</title>
+<meta name="description" content="Marque, modèle, date de fabrication : où trouver les informations de votre smartphone Android ou iPhone.">
+<link rel="stylesheet" href="/charte.css">
+</head><body>
+<header class="wrap top">
+  <a href="/social.html"><img src="/social-assets/9c71851c3d20.svg" alt="Les e-novateurs, nos réseaux"></a>
+  <a href="javascript:history.length>1?history.back():window.close()">← Retour au jeu</a>
+</header>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comment trouver les informations relatives à mon téléphone ? - Les e-novateurs</title>
+<main class="wrap">
+  <div class="hero">
+    <h1>Trouver la <em>date</em> de mon téléphone</h1>
+    <span class="zz" aria-hidden="true"></span>
+    <p>Pas besoin du jour exact&nbsp;: la date de sortie du modèle ou votre date d'achat suffisent pour jouer.</p>
+  </div>
 
-    <!-- Styles e-novateurs communs -->
-    <link rel="stylesheet" href="public/global.css">
+  <section aria-labelledby="android">
+    <h2 id="android">Android</h2>
+    <ol>
+      <li>Ouvrez les <b>Paramètres</b>.</li>
+      <li>Descendez jusqu'à <b>À propos du téléphone</b> (ou «&nbsp;À propos de l'appareil&nbsp;»).</li>
+      <li>La marque et le modèle s'affichent en haut. La date figure parfois dans «&nbsp;Informations sur le matériel&nbsp;».</li>
+    </ol>
+    <div class="box box-jaune"><p><b>Exemple&nbsp;:</b> Samsung Galaxy S21, sorti en janvier 2021.</p></div>
+  </section>
 
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #334155;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 20px 20px;
-            background-color: #f9fafb;
-        }
+  <section aria-labelledby="iphone">
+    <h2 id="iphone">iPhone</h2>
+    <ol>
+      <li>Ouvrez <b>Réglages</b>, puis <b>Général</b>, puis <b>Informations</b>.</li>
+      <li>Le nom du modèle s'affiche (iPhone 13, iPhone 12 Pro…). Apple n'indique pas la date&nbsp;: prenez la date de sortie du modèle ou votre date d'achat.</li>
+    </ol>
+    <div class="box box-jaune"><p><b>Exemple&nbsp;:</b> iPhone 13, sorti en septembre 2021.</p></div>
+  </section>
 
-        .card {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            padding: 24px;
-            margin-bottom: 24px;
-        }
+  <section aria-labelledby="gsmarena">
+    <h2 id="gsmarena">La date de sortie exacte, sur GSMArena</h2>
+    <p><a href="https://www.gsmarena.com">GSMArena</a> recense les fiches techniques de presque tous les téléphones.</p>
+    <ol>
+      <li>Tapez la marque et le modèle dans la recherche («&nbsp;Galaxy S21&nbsp;», «&nbsp;iPhone 13&nbsp;»).</li>
+      <li>Sur la fiche, la ligne <b>Released</b> donne la date de sortie (par exemple «&nbsp;Released 2021, September 24&nbsp;»). <b>Announced</b> est la date d'annonce, un peu plus tôt.</li>
+      <li>Modèle introuvable&nbsp;? Essayez une variante&nbsp;: «&nbsp;5G&nbsp;», «&nbsp;Pro&nbsp;», «&nbsp;Lite&nbsp;».</li>
+    </ol>
+  </section>
 
-        h1 {
-            color: #2563eb;
-            text-align: center;
-        }
-
-        h2 {
-            color: #2563eb;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 8px;
-        }
-
-        .step {
-            margin: 15px 0;
-            padding: 10px;
-            background-color: #f8fafc;
-            border-left: 4px solid #3b82f6;
-            border-radius: 4px;
-        }
-
-        .example {
-            background-color: #ecfdf5;
-            border: 1px solid #d1fae5;
-            border-radius: 4px;
-            padding: 15px;
-            margin: 10px 0;
-        }
-
-        .warning {
-            background-color: #fef3c7;
-            border: 1px solid #fbbf24;
-            border-radius: 4px;
-            padding: 15px;
-            margin: 10px 0;
-        }
-
-        .info {
-            background-color: #e0f2fe;
-            border: 1px solid #0ea5e9;
-            border-radius: 4px;
-            padding: 15px;
-            margin: 10px 0;
-        }
-
-        code {
-            background-color: #f1f5f9;
-            padding: 2px 6px;
-            border-radius: 3px;
-            font-family: monospace;
-        }
-
-        .link-button {
-            display: inline-block;
-            background-color: #059669;
-            color: white;
-            text-decoration: none;
-            padding: 8px 16px;
-            border-radius: 4px;
-            margin: 5px 0;
-            font-weight: bold;
-        }
-
-        .link-button:hover {
-            background-color: #047857;
-        }
-    </style>
-</head>
-<body>
-<!-- Le header et footer seront injectés automatiquement par le script -->
-
-<div class="card">
-    <h1>📱 Comment trouver les informations relatives à mon téléphone ?</h1>
-
-    <h2>🤖 Android</h2>
-    <div class="step">
-        <strong>1. Ouvrez les Paramètres</strong><br>
-        Rendez-vous dans les paramètres de votre téléphone (icône ⚙️).
+  <section aria-labelledby="dates">
+    <h2 id="dates">Quelques dates de sortie</h2>
+    <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+      <div class="box box-info"><h3>iPhone</h3><ul>
+        <li>iPhone 17 : septembre 2025</li><li>iPhone 16 : septembre 2024</li><li>iPhone 15 : septembre 2023</li>
+        <li>iPhone 14 : septembre 2022</li><li>iPhone 13 : septembre 2021</li><li>iPhone 12 : octobre 2020</li></ul></div>
+      <div class="box box-info"><h3>Samsung Galaxy S</h3><ul>
+        <li>Galaxy S25 : février 2025</li><li>Galaxy S24 : janvier 2024</li><li>Galaxy S23 : février 2023</li>
+        <li>Galaxy S22 : février 2022</li><li>Galaxy S21 : janvier 2021</li></ul></div>
+      <div class="box box-info"><h3>Google Pixel</h3><ul>
+        <li>Pixel 10 : août 2025</li><li>Pixel 9 : août 2024</li><li>Pixel 8 : octobre 2023</li>
+        <li>Pixel 7 : octobre 2022</li><li>Pixel 6 : octobre 2021</li></ul></div>
     </div>
+  </section>
 
-    <div class="step">
-        <strong>2. Recherchez la rubrique "À propos du téléphone"</strong><br>
-        Scrollez vers le bas et tapez sur "À propos du téléphone" ou "À propos de l'appareil".
+  <section>
+    <div class="box box-alerte">
+      <h2>Toujours pas sûr·e&nbsp;?</h2>
+      <p>Prenez l'année de sortie du modèle et ajoutez six mois. Le classement compare des ordres de grandeur, pas des jours.</p>
     </div>
+  </section>
+</main>
 
-    <div class="step">
-        <strong>3. Consultez les informations</strong><br>
-        • <strong>Marque :</strong> Samsung, Google, Xiaomi, OnePlus, etc.<br>
-        • <strong>Modèle :</strong> Généralement affiché en haut (ex: Galaxy S21, Pixel 6).<br>
-        • <strong>Date :</strong> Parfois dans "Informations sur le matériel". Sinon, à estimer avec la date d'achat.
-    </div>
-
-    <div class="example">
-        <strong>Exemple :</strong><br>
-        Marque : Samsung<br>
-        Modèle : Galaxy S21<br>
-        Date de fabrication : Estimée à janvier 2021 (date de sortie)
-    </div>
-
-    <h2>🍎 iPhone</h2>
-    <div class="step">
-        <strong>1. Ouvrez les Réglages</strong><br>
-        Tapez sur l'icône "Réglages" (⚙️).
-    </div>
-
-    <div class="step">
-        <strong>2. Rendez-vous dans la section "Général"</strong><br>
-        Tapez sur "Général", puis sur "Informations".
-    </div>
-
-    <div class="step">
-        <strong>3. Consultez les informations</strong><br>
-        • <strong>Marque :</strong> Apple.<br>
-        • <strong>Modèle :</strong> Nom du modèle (ex: iPhone 13, iPhone 12 Pro).<br>
-        • <strong>Date :</strong> A estimer avec la date de sortie du modèle, ou votre date d'achat.
-    </div>
-
-    <div class="example">
-        <strong>Exemple :</strong><br>
-        Marque : Apple<br>
-        Modèle : iPhone 13<br>
-        Date de fabrication : Estimée à septembre 2021 (date de sortie)
-    </div>
-
-    <h2>🌐 Utiliser GSMarena pour des informations détaillées</h2>
-    <div class="info">
-        <strong>🔍 GSMarena</strong> est une base de données complète qui contient toutes les informations techniques des téléphones. C'est très utile pour connaître la date de sortie exacte et les spécifications détaillées.
-    </div>
-
-    <div class="step">
-        <strong>1. Accédez à GSMarena</strong><br>
-        Rendez-vous sur <a href="https://www.gsmarena.com" target="_blank" class="link-button">www.gsmarena.com</a>
-    </div>
-
-    <div class="step">
-        <strong>2. Recherchez votre téléphone</strong><br>
-        • Utilisez la barre de recherche en haut de la page<br>
-        • Tapez la marque et le modèle (ex: "Samsung Galaxy S21" ou "iPhone 13")
-    </div>
-
-    <div class="step">
-        <strong>3. Consultez les informations</strong><br>
-        • <strong>Date de sortie :</strong> Affichée en haut de la fiche technique<br>
-        • <strong>Spécifications complètes :</strong> Écran, processeur, mémoire, etc.<br>
-        • <strong>Prix de lancement :</strong> Souvent indiqué<br>
-        • <strong>Photos officielles :</strong> Images du téléphone
-    </div>
-
-    <div class="example">
-        <strong>Exemple de recherche sur GSMarena :</strong><br>
-        1. Recherchez "iPhone 13"<br>
-        2. Cliquez sur le résultat correspondant<br>
-        3. Vous verrez : "Released 2021, September 24" dans les informations générales<br>
-        4. Toutes les spécifications techniques sont listées en détail
-    </div>
-
-    <div class="warning">
-        <strong>💡 Conseils pour GSMarena :</strong>
-        <ul>
-            <li>Si vous ne trouvez pas votre modèle exact, essayez des variantes (ex: "Galaxy S21 5G", "iPhone 13 Pro")</li>
-            <li>Vérifiez bien que c'est le bon modèle (capacité de stockage, région)</li>
-            <li>La date "Released" correspond à la date de sortie officielle</li>
-            <li>GSMarena indique aussi les dates d'annonce ("Announced") qui précèdent la sortie</li>
-        </ul>
-    </div>
-
-    <h2>📅 Date de fabrication</h2>
-    <div class="warning">
-        <strong>💡 Astuce :</strong> Si vous ne connaissez pas la date exacte de fabrication, utilisez :
-        <ul>
-            <li>La date de sortie officielle du modèle (trouvable sur GSMarena).</li>
-            <li>Votre date d'achat (approximative).</li>
-            <li>L'année de sortie + 6 mois pour une estimation.</li>
-        </ul>
-    </div>
-
-    <h2>🔍 Dates de sortie courantes</h2>
-    <div class="example">
-        <strong>iPhone :</strong><br>
-        • iPhone 15 : Septembre 2023<br>
-        • iPhone 14 : Septembre 2022<br>
-        • iPhone 13 : Septembre 2021<br>
-        • iPhone 12 : Octobre 2020<br><br>
-
-        <strong>Samsung Galaxy S :</strong><br>
-        • Galaxy S24 : Janvier 2024<br>
-        • Galaxy S23 : Février 2023<br>
-        • Galaxy S22 : Février 2022<br>
-        • Galaxy S21 : Janvier 2021<br><br>
-
-        <strong>Google Pixel :</strong><br>
-        • Pixel 8 : Octobre 2023<br>
-        • Pixel 7 : Octobre 2022<br>
-        • Pixel 6 : Octobre 2021<br>
-    </div>
-
-    <div style="text-align: center; margin-top: 30px;">
-        <button onclick="window.close()" style="background-color: #2563eb; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
-            Fermer cette aide
-        </button>
-    </div>
-</div>
-
-<!-- Script e-novateurs commun -->
-<script type="module" src="public/global.js"></script>
-</body>
-</html>
+<footer><div class="wrap">Une animation des e-novateurs, association d'intérêt général · <a href="https://les-enovateurs.com">les-enovateurs.com</a></div></footer>
+</body></html>
