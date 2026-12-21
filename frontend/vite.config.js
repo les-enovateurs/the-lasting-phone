@@ -27,22 +27,9 @@ export default defineConfig({
     plugins: [
         viteStaticCopy({
             targets: [
-                {
-                    src: 'social.html',
-                    dest: ''
-                },
-                {
-                    src: 'aide-telephone.html',
-                    dest: ''
-                },
-                {
-                    src: 'engage.html',
-                    dest: ''
-                },
-                {
-                    src: 'devis.html',
-                    dest: ''
-                }
+                { src: 'aide-telephone.html', dest: '' },
+                // Pages propres à l'association (bio des réseaux, salons) : voir enovateurs/README.md
+                { src: ['enovateurs/*.html', 'enovateurs/*.pdf'], dest: '' }
             ]
         })
     ]

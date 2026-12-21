@@ -208,24 +208,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 rankingValue.textContent = `${rank} / ${total}`;
 
-                // Calculate and display percentile
-                const percentile = Math.round((1 - (rank / total)) * 100);
-
-                if (rank === 1) {
-                    rankingDescription.textContent = `🎉 Félicitations ! Vous avez le téléphone le plus ancien de l'événement !`;
-                }
-                /*else if (percentile < 10) {
-                    rankingDescription.textContent = `📱 Votre téléphone fait partie des plus anciens ! (${100-percentile}% plus récents)`;
-                } else if (percentile < 25) {
-                    rankingDescription.textContent = `🔋 Votre téléphone vieillit bien ! (${percentile}% plus anciens)`;
-                } else if (percentile < 50) {
-                    rankingDescription.textContent = `📱 Votre téléphone est plus ancien que la moyenne.`;
-                } */
-                else if (percentile < 75) {
-                    rankingDescription.textContent = `✨ ${percentile}% des participants possèdent un téléphone plus récent que le vôtre.`;
-                } else {
-                    rankingDescription.textContent = `🆕 Votre téléphone est très récent ! (${percentile}% plus anciens)`;
-                }
+                // Share of participants whose phone is newer (rank 1 = oldest)
+                const newer = Math.round((1 - rank / total) * 100);
+                rankingDescription.textContent = rank === 1
+                    ? `Bravo, vous avez le téléphone le plus ancien de l'événement ! Gardez-le encore longtemps.`
+                    : `${newer} % des participants ont un téléphone plus récent que le vôtre.`;
             }
         } catch (error) {
             console.error('Erreur lors de l\'inscription:', error);

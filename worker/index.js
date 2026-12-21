@@ -71,6 +71,35 @@ function serveVideo(request) {
   return fetch(VIDEO_ORIGIN, { method: request.method, headers });
 }
 
+// Derniers articles pour social.html : le flux RSS n'envoie pas d'en-tête CORS,
+// le Worker le lit côté serveur (cache Cloudflare 1 h) et renvoie un JSON court.
+const RSS_URL = "https://les-enovateurs.com/rss/posts.rss";
+const decode = (t) => t
+  .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+  .replace(/&#0*39;|&apos;/g, "'").replace(/&quot;/g, '"')
+  .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+const tag = (xml, name) => decode(xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? "");
+
+export function parseArticles(xml, limit = 4) {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, limit).map(([, item]) => {
+    const description = tag(item, "description");
+    return {
+      title: tag(item, "title"),
+      link: tag(item, "link"),
+      date: new Date(tag(item, "pubDate")).toISOString(),
+      image: description.match(/<img[^>]+src="([^"]+)"/)?.[1] ?? null,
+    };
+  });
+}
+
+async function getArticles() {
+  const res = await fetch(RSS_URL, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  if (!res.ok) return json({ error: "Feed unavailable" }, 502);
+  return new Response(JSON.stringify(parseArticles(await res.text())), {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=900" },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -83,6 +112,9 @@ export default {
       const eventMatch = pathname.match(/^\/api\/event\/([^/]+)$/);
       if (eventMatch && method === "GET") {
         return await getEvent(env, decodeURIComponent(eventMatch[1]));
+      }
+      if (pathname === "/api/articles" && method === "GET") {
+        return await getArticles();
       }
       if (pathname === "/api/customer" && method === "POST") {
         return await createCustomer(env, request);
