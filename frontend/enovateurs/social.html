@@ -67,8 +67,6 @@ section{padding-block:36px 4px}
 .contact h3{font-size:20px}
 .contact-main>p{margin:0;color:var(--marron-850);font-size:15px}
 .contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:14px}
-.offre-jour{margin:0;font-size:15px;color:var(--bleu-800)}
-.offre-jour b{font-family:var(--display)}
 .addr{margin:0;font-size:14px;color:var(--marron-800);user-select:all;word-break:break-all}
 .plaquette{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--blanc);text-decoration:none;align-self:start}
 .plaquette .doc{flex:none;width:44px;height:56px;display:grid;place-items:center;border:1px solid var(--rouge-500);border-top-right-radius:12px;font:700 12px/1 var(--display);color:var(--rouge-500)}
@@ -159,7 +157,8 @@ textarea{resize:vertical;min-height:150px}
 .press img{height:44px;width:auto;max-width:100%;object-fit:contain}
 .press a:hover{background:var(--jaune-100)}
 .contrib{margin:16px 0 0;font-size:15px;color:var(--marron-850)}
-.contrib a{color:var(--rouge-600)}
+.contrib a{color:var(--rouge-600);text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:.25em}
+.contrib a:hover{text-decoration-color:currentColor}
 .sup{font:700 14px/1.2 var(--display);color:var(--marron-900)}
 .sup-logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .sup-logos img.galileo{height:36px}
@@ -182,14 +181,24 @@ footer img{height:56px;width:auto}
     <p class="eyebrow">Média indépendant · association d'intérêt général</p>
     <h1>Le numérique responsable<br><em>décrypté</em> pour guider<br>vos décisions</h1>
     <p>Articles, veille réglementaire, interviews et guides pratiques. Sans publicité ni traceur, en français et en anglais.</p>
-    <ul class="stats">
+    <ul class="stats" data-pro hidden>
       <li><b>70 000</b>visiteurs⸱euses par an</li>
       <li><b>60+</b>plumes en France et ailleurs</li>
     </ul>
     <div><a class="btn btn-main" href="https://les-enovateurs.com/newsletters">Recevoir la newsletter mensuelle</a></div>
   </div>
 
-  <section aria-labelledby="pros">
+  <section aria-labelledby="derniers" id="derniers-wrap" hidden>
+    <div class="sec-head">
+      <h2 id="derniers">Nos derniers articles</h2>
+      <span class="zz" aria-hidden="true"></span>
+    </div>
+    <div class="reads"><ul id="derniers-list"></ul></div>
+    <p class="more"><a class="btn btn-line" href="https://les-enovateurs.com/articles/1">Tous nos articles</a></p>
+  </section>
+
+  <!-- Les blocs data-pro ne s'affichent qu'en mode salon (voir SALONS en bas de page). -->
+  <section aria-labelledby="pros" data-pro hidden>
     <div class="sec-head">
       <h2 id="pros">Pour votre organisation</h2>
       <span class="zz" aria-hidden="true"></span>
@@ -214,9 +223,8 @@ footer img{height:56px;width:auto}
         <p>Atelier, abonnement d'équipe ou audit de vos applications : écrivez-nous, une personne de l'équipe prendra contact avec vous et conviendra d'un moment pour échanger.</p>
         <div class="contact-actions">
           <a class="btn btn-main" href="devis.html">Demander un devis</a>
-          <a class="btn btn-line" href="mailto:bonjour@les-enovateurs.com?subject=Rencontre%20sur%20votre%20stand">Nous écrire</a>
+          <a class="btn btn-line" href="mailto:bonjour@les-enovateurs.com?subject=Prise%20de%20contact">Nous écrire</a>
                   </div>
-        <p class="offre-jour" data-offre hidden><b>Offre du jour : −10 %</b> sur votre devis si vous faites la demande aujourd'hui.</p>
         <p class="addr" id="mail">bonjour@les-enovateurs.com</p>
       </div>
       <a class="plaquette" href="flyer-pro.pdf">
@@ -226,7 +234,7 @@ footer img{height:56px;width:auto}
     </div>
   </section>
 
-  <section aria-labelledby="relayer" class="relay">
+  <section aria-labelledby="relayer" class="relay" data-pro hidden>
     <div class="sec-head">
       <h2 id="relayer">J'en parle à…</h2>
       <span class="zz" aria-hidden="true"></span>
@@ -275,7 +283,7 @@ footer img{height:56px;width:auto}
         </ul>
       </details>
     </div>
-    <p class="more"><a class="btn btn-line" href="https://les-enovateurs.com/abonnement">Tout lire avec un abonnement d'équipe</a></p>
+    <p class="more" data-pro hidden><a class="btn btn-line" href="https://les-enovateurs.com/abonnement">Tout lire avec un abonnement d'équipe</a></p>
   </section>
 
   <section aria-labelledby="suivre">
@@ -402,23 +410,24 @@ footer img{height:56px;width:auto}
 </footer>
 
 <script>
-// Offre salon : visible le jour J seulement (#offre pour la prévisualiser)
-const OFFRE_JOUR = '2026-12-03';
-const today = new Date().toLocaleDateString('sv-SE');
-if (today === OFFRE_JOUR || location.hash === '#offre') document.querySelectorAll('[data-offre]').forEach(e => e.hidden = false);
+// Deux modes : public par défaut (lien en bio des réseaux), salon avec ?salon
+// ou automatiquement les jours listés ici, pour que les QR codes déjà imprimés basculent seuls.
+const SALONS = []; // ex. ['2027-03-12', '2027-03-13']
+const salon = new URLSearchParams(location.search).has('salon') || SALONS.includes(new Date().toLocaleDateString('sv-SE'));
+if (salon) document.querySelectorAll('[data-pro]').forEach(e => e.hidden = false);
 
-const PAGE = 'https://ttb.les-enovateurs.com/social.html';
+const PAGE = 'https://ttb.les-enovateurs.com/social.html?salon';
 const MSG = {
   tech: ["Un outil pour auditer nos applications : Unlock My Data",
     "Bonjour,\n\nJe viens de tomber sur un outil libre qui devrait vous plaire : Unlock My Data, porté par l'association Les e-novateurs. Il analyse les applications Android : permissions, traceurs, SDK tiers, et pays où partent les données.\n\nÇa vaudrait le coup d'y jeter un œil pour nos applications. Ils proposent aussi un pilote d'analyse sur devis.\n\nhttps://unlock-my-data.com"],
   rse: ["Un média pour notre veille numérique responsable",
-    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable. Ils proposent des articles, de la veille réglementaire et des guides pratiques, sans publicité ni traceur.\n\nLeur newsletter mensuelle peut nourrir notre veille RSE, et ils animent aussi des ateliers pour les équipes.\n\n" + PAGE],
+    "Bonjour,\n\nJe viens de découvrir l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable. Ils proposent des articles, de la veille réglementaire et des guides pratiques, sans publicité ni traceur.\n\nLeur newsletter mensuelle peut nourrir notre veille RSE, et ils animent aussi des ateliers pour les équipes.\n\n" + PAGE],
   mecenat: ["Une association à soutenir : Les e-novateurs",
-    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, d'intérêt général et soutenue par le ministère de la Culture. Elle fait notamment de l'éducation aux médias dans les collèges et lycées avec MediaLab, où les élèves créent leur propre média.\n\nLes entreprises et fondations peuvent financer ces interventions, et les dons sont défiscalisés. Ça pourrait entrer dans notre politique de mécénat.\n\nhttps://les-enovateurs.com/dons"],
+    "Bonjour,\n\nJe viens de découvrir l'association Les e-novateurs, d'intérêt général et soutenue par le ministère de la Culture. Elle fait notamment de l'éducation aux médias dans les collèges et lycées avec MediaLab, où les élèves créent leur propre média.\n\nLes entreprises et fondations peuvent financer ces interventions, et les dons sont défiscalisés. Ça pourrait entrer dans notre politique de mécénat.\n\nhttps://les-enovateurs.com/dons"],
   rh: ["Des ateliers numérique responsable pour nos équipes",
-    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, qui anime des ateliers et conférences pour les équipes : protection de la vie privée, cybersécurité, IA, désinformation, réseaux sociaux.\n\nLe format est ludique et concret : chaque participant repart en ayant paramétré ses propres applications.\n\nhttps://les-enovateurs.com/ateliers"],
+    "Bonjour,\n\nJe viens de découvrir l'association Les e-novateurs, qui anime des ateliers et conférences pour les équipes : protection de la vie privée, cybersécurité, IA, désinformation, réseaux sociaux.\n\nLe format est ludique et concret : chaque participant repart en ayant paramétré ses propres applications.\n\nhttps://les-enovateurs.com/ateliers"],
   manager: ["Un abonnement d'équipe pour notre veille",
-    "Bonjour,\n\nBelle rencontre aujourd'hui avec l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable, sans publicité ni traceur. Ils proposent un abonnement pour toute l'équipe, avec une veille ciblée sur notre secteur (sur devis).\n\nJe pense que ça nous ferait gagner du temps sur la veille réglementaire et l'IA.\n\nhttps://les-enovateurs.com/abonnement"]
+    "Bonjour,\n\nJe viens de découvrir l'association Les e-novateurs, un média libre et indépendant sur le numérique responsable, sans publicité ni traceur. Ils proposent un abonnement pour toute l'équipe, avec une veille ciblée sur notre secteur (sur devis).\n\nJe pense que ça nous ferait gagner du temps sur la veille réglementaire et l'IA.\n\nhttps://les-enovateurs.com/abonnement"]
 };
 const $ = id => document.getElementById(id);
 const subj = $('msg-subject'), body = $('msg'), hint = $('send-hint');
@@ -444,4 +453,21 @@ if (navigator.share) {
 }
 </script>
 
+<script>
+// Derniers articles du média, via le Worker (/api/articles). La section reste masquée si l'appel échoue.
+fetch('/api/articles').then(r => r.ok ? r.json() : []).then(items => {
+  const list = document.getElementById('derniers-list');
+  const fmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long' });
+  for (const it of items) {
+    const li = document.createElement('li'), a = document.createElement('a'), txt = document.createElement('span');
+    a.href = it.link;
+    if (it.image) { const img = new Image(96, 64); img.className = 'thumb'; img.src = it.image; img.alt = ''; img.loading = 'lazy'; a.append(img); }
+    txt.className = 'txt';
+    const pill = document.createElement('span'); pill.className = 'pill'; pill.textContent = fmt.format(new Date(it.date)).replace(/^1 /, '1er ');
+    const h3 = document.createElement('h3'); h3.textContent = it.title;
+    txt.append(pill, h3); a.append(txt); li.append(a); list.append(li);
+  }
+  if (items.length) document.getElementById('derniers-wrap').hidden = false;
+}).catch(() => {});
+</script>
 </body></html>

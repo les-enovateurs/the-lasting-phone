@@ -5,28 +5,22 @@
 
 **The Lasting Phone** is an open-source animation project to raise awareness about the impact and longevity of smartphones. Participants compare the age of their devices in a fun and interactive way!
 
-### Project Objective
+### Live
 
-The goal is to invite participants at an event to scan a QR code. The application reads metadata from each participant’s smartphone, identifies the brand and estimates the manufacturing date. Each device is then ranked against others to find out who owns the “lasting phone”.
+[ttb.les-enovateurs.com](https://ttb.les-enovateurs.com/), opened with your event's `?event=<slug>`.
 
 ### How It Works
 
-1. **Scan QR Code**  
-   Participants scan a QR code associated with the event.
-2. **Metadata Reading**  
-   The app extracts smartphone metadata to identify the brand and estimate its manufacturing date.
-3. **Compare & Leaderboard**  
-   The manufacturing dates are compared and a leaderboard is created, showing the current oldest phone.
-4. **Win Notification**
-    - If a participant owns the oldest phone at the time of scanning, they are prompted to take a photo, which is displayed as the current champion.
-    - The current champion is also asked to leave their email address to be contacted if they remain the final winner.
+1. **Scan the QR code**: at the booth, participants scan the event QR code (`?event=<slug>`).
+2. **Enter the phone**: they type their phone's brand, model and manufacturing date. A [help page](https://ttb.les-enovateurs.com/aide-telephone.html) (FR) explains where to find it.
+3. **Ranking**: they instantly see their rank, oldest first. Rank 1 holds "the lasting phone".
+4. **Follow-up**: those who agree are contacted if their phone wins, and can subscribe to the Les e-novateurs newsletter.
 
-### Features
+### Stack
 
-- Interactive, educational experience
-- Smartphone longevity awareness
-- Real-time leaderboard
-- Winner photo and email collection
+Static pages (Vite + TypeScript, Les e-novateurs design tokens in `frontend/public/charte.css`), API and database on Cloudflare Workers + D1 (`worker/`, `migrations/`).
+
+`frontend/enovateurs/` holds the association's own pages (social bio link, quote form, volunteering), unrelated to the game: delete that folder if you reuse the project ([details](frontend/enovateurs/README.md), FR).
 
 ### Contributing
 

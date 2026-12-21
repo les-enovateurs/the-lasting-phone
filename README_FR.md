@@ -5,28 +5,22 @@
 
 **TTB / Le Téléphone qui tenait bon** est un projet d’animation open source conçu pour sensibiliser à l’impact et à la longévité des smartphones. Les participants comparent l’âge de leur appareil de façon ludique et interactive !
 
-### Objectif du projet
+### En ligne
 
-Le but est d’inviter les participants à un événement à scanner un QR code. L’application lit les métadonnées du smartphone de chaque participant pour identifier la marque et estimer la date de fabrication, puis compare avec les autres pour trouver le « téléphone qui tenait bon ».
+[ttb.les-enovateurs.com](https://ttb.les-enovateurs.com/), à ouvrir avec `?event=<slug>` de votre événement.
 
 ### Fonctionnement
 
-1. **Scan du QR code**  
-   Les participants scannent un QR code associé à l’événement.
-2. **Lecture des métadonnées**  
-   L’application récupère la marque du téléphone et estime la date de fabrication.
-3. **Comparaison et classement**  
-   Les dates sont comparées et un classement affiche le téléphone le plus ancien en temps réel.
-4. **Notification du gagnant**
-    - Si un participant détient le téléphone le plus ancien, une photo lui est demandée pour l’afficher comme gagnant actuel.
-    - Le gagnant actuel peut également laisser son email pour être contacté s’il reste champion à la fin de l’événement.
+1. **Scan du QR code** : sur le stand, les participants scannent le QR code de l'événement (`?event=<slug>`).
+2. **Saisie** : ils indiquent la marque, le modèle et la date de fabrication de leur téléphone. Une [page d'aide](https://ttb.les-enovateurs.com/aide-telephone.html) explique où la trouver.
+3. **Classement** : ils découvrent aussitôt leur rang, du plus ancien au plus récent. Le rang 1 détient « le téléphone qui tenait bon ».
+4. **Suite** : ceux qui l'acceptent sont recontactés si leur téléphone gagne, et peuvent s'abonner à la lettre des e-novateurs.
 
-### Fonctionnalités
+### Technique
 
-- Expérience interactive et éducative
-- Sensibilisation à la longévité des smartphones
-- Classement en temps réel
-- Collecte de la photo et de l’email des gagnants
+Pages statiques (Vite + TypeScript, charte des e-novateurs dans `frontend/public/charte.css`), API et base sur Cloudflare Workers + D1 (`worker/`, `migrations/`).
+
+`frontend/enovateurs/` contient les pages de l'association (lien en bio, devis, engagement), sans lien avec le jeu : supprimez ce dossier si vous réutilisez le projet ([détails](frontend/enovateurs/README.md)).
 
 ### Contribution
 
